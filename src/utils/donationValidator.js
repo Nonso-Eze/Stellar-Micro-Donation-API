@@ -27,6 +27,15 @@ class DonationValidator {
       };
     }
 
+    // Check for negative or zero amounts
+    if (amount <= 0) {
+      return {
+        valid: false,
+        error: 'Amount must be greater than zero',
+        code: 'AMOUNT_TOO_LOW',
+      };
+    }
+
     // Check for excessive decimal places (Stellar maximum precision is 7)
     const decimals = amount.toString().split('.')[1];
     if (decimals && decimals.length > 7) {
@@ -37,16 +46,7 @@ class DonationValidator {
       };
     }
 
-    // Check if amount is positive
-    if (amount <= 0) {
-      return {
-        valid: false,
-        error: 'Amount must be greater than zero',
-        code: 'AMOUNT_TOO_LOW',
-      };
-    }
-
-    // Check minimum amount
+    // Check minimum amount (must be strictly greater than minAmount)
     if (amount < this.minAmount) {
       return {
         valid: false,
